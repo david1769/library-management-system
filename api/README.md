@@ -33,14 +33,18 @@ $ npm install
 
 ## Catalog database
 
-Copy `.env.example` to `.env` and replace the placeholders with your PostgreSQL connection URLs. `DATABASE_URL_UNPOOLED` should be the direct connection URL used by Prisma migrations. If your provider does not have pooling enabled, use that direct URL for `DATABASE_URL` as well.
+Copy `.env.example` to `.env` and replace the placeholders with your PostgreSQL connection URLs and a long random `JWT_SECRET`. `DATABASE_URL_UNPOOLED` should be the direct connection URL used by Prisma migrations. If your provider does not have pooling enabled, use that direct URL for `DATABASE_URL` as well.
 
 Apply the schema and seed the catalog with:
 
 ```bash
-npx prisma migrate dev --name init
+npx prisma migrate dev
 npx prisma db seed
 ```
+
+The API provides genre CRUD at `/genres`, book listing/search/filtering at `/books`, and registration/login at `/auth/register` and `/auth/login`. Book creation, updates, and deletion require a JWT for a `LIBRARIAN` account. Registration always creates a `PATRON`; assign librarian roles only through a trusted administrative database workflow.
+
+Book listing supports `genreId`, `search` (matches title or author), `page` (default `1`), and `limit` (default `10`) query parameters. The Postman requests are in `../docs/postman_collection.json`.
 
 ## Compile and run the project
 

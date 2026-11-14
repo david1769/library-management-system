@@ -1,0 +1,61 @@
+import { Injectable, NotFoundException } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { CreateBookDto } from './dto/create-book.dto.js';
+import { UpdateBookDto } from './dto/update-book.dto.js';
+
+@Injectable()
+export class BooksService {
+  constructor(private readonly prisma: PrismaService) {}
+
+  create(data: CreateBookDto) {
+    return this.prisma.book.create({ data });
+  }
+
+  findAll(
+    genreId?: number,
+    search?: string,
+    page = 1,
+    limit = 10,
+  ) {
+    const where: Prisma.BookWhereInput = {};
+    if (genreId !== undefined) {
+      where.genreId = genreId;
+    }
+    if (search?.trim()) {
+      where.OR = [
+        { title: { contains: search.trim(), mode: 'insensitive' } },
+        { author: { contains: search.trim(), mode: 'insensitive' } },
+      ];
+    }
+
+    return this.prisma.book.findMany({
+      where,
+      skip: (page - 1) * limit,
+      take: limit,
+      orderBy: { id: 'asc' },
+      include: { genre: true },
+    });
+  }
+
+  async findOne(id: number) {
+    const book = await this.prisma.book.findUnique({
+      where: { id },
+      include: { genre: true },
+    });
+    if (!book) {
+      throw new NotFoundException(`Book ${id} not found`);
+    }
+    return book;
+  }
+
+  async update(id: number, data: UpdateBookDto) {
+    await this.findOne(id);
+    return this.prisma.book.update({ where: { id }, data });
+  }
+
+  async remove(id: number) {
+    await this.findOne(id);
+    return this.prisma.book.delete({ where: { id } });
+  }
+}
