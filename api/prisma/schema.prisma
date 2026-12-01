@@ -14,13 +14,14 @@ enum Role {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  name      String
-  email     String   @unique
-  password  String
-  role      Role     @default(PATRON)
-  createdAt DateTime @default(now())
-  reviews   Review[]
+  id               String            @id @default(cuid())
+  name             String
+  email            String            @unique
+  password         String
+  role             Role              @default(PATRON)
+  createdAt        DateTime          @default(now())
+  reviews          Review[]
+  readingListItems ReadingListItem[]
 }
 
 model Genre {
@@ -30,16 +31,28 @@ model Genre {
 }
 
 model Book {
-  id            Int      @id @default(autoincrement())
-  title         String
-  author        String
-  isbn          String   @unique
-  totalCopies   Int      @default(1)
-  publishedYear Int?
-  genreId       Int
-  genre         Genre    @relation(fields: [genreId], references: [id], onDelete: Restrict)
-  createdAt     DateTime @default(now())
-  reviews       Review[]
+  id               Int               @id @default(autoincrement())
+  title            String
+  author           String
+  isbn             String            @unique
+  totalCopies      Int               @default(1)
+  publishedYear    Int?
+  genreId          Int
+  genre            Genre             @relation(fields: [genreId], references: [id], onDelete: Restrict)
+  createdAt        DateTime          @default(now())
+  reviews          Review[]
+  readingListItems ReadingListItem[]
+}
+
+model ReadingListItem {
+  userId    String   @map("userId")
+  bookId    Int      @map("bookId")
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@id([userId, bookId])
+  @@index([bookId])
 }
 
 model Review {

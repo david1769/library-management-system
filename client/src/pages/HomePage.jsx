@@ -42,16 +42,18 @@ function HomePage() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-6 py-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-indigo-700">
-            Library
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-            Book catalog
-          </h1>
-          <p className="mt-2 text-slate-600">
-            Find your next read from the library collection.
-          </p>
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-indigo-700">
+              Library
+            </p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+              Book catalog
+            </h1>
+            <p className="mt-2 text-slate-600">
+              Find your next read from the library collection.
+            </p>
+          </div>
         </div>
       </header>
 
